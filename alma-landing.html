@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N9J2N38F');</script>
+<!-- End Google Tag Manager -->
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sesiones para el Alma ® · Sanación energética en Palermo</title>
@@ -250,6 +258,11 @@ nav{padding:24px 0;display:flex;justify-content:space-between;align-items:center
 </script>
 </head>
 <body>
+<!-- Google Tag Manager -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N9J2N38F"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <noscript>
   <style>.rev{opacity:1!important;transform:none!important}</style>
   <div style="background:#b8763d;color:#0c0a09;text-align:center;padding:14px 20px;font-family:Montserrat,sans-serif;font-size:13px;font-weight:600">
@@ -412,7 +425,11 @@ nav{padding:24px 0;display:flex;justify-content:space-between;align-items:center
     </div>
     <div style="border:1px solid var(--bds);padding:20px;border-radius:4px">
       <h3 style="margin:0 0 10px 0;font-size:16px;font-weight:600">¿Las sesiones se pueden hacer online?</h3>
-      <p style="margin:0;font-size:14px;color:var(--crd)">Sí, ofrezco sesiones tanto presenciales en Palermo como online. Ambas tienen la misma calidad y profundidad de trabajo.</p>
+      <p style="margin:0;font-size:14px;color:var(--crd)">Las sesiones para el Alma son presenciales, en mi consultorio de Palermo Soho. Ambas modalidades tienen la misma calidad y profundidad de trabajo.</p>
+    </div>
+    <div style="border:1px solid var(--bds);padding:20px;border-radius:4px">
+      <h3 style="margin:0 0 10px 0;font-size:16px;font-weight:600">¿Qué días atendés?</h3>
+      <p style="margin:0;font-size:14px;color:var(--crd)">Las sesiones para el Alma se realizan los viernes, en Palermo Soho.</p>
     </div>
     <div style="border:1px solid var(--bds);padding:20px;border-radius:4px">
       <h3 style="margin:0 0 10px 0;font-size:16px;font-weight:600">¿Es necesario tener experiencia previa?</h3>
@@ -439,7 +456,15 @@ nav{padding:24px 0;display:flex;justify-content:space-between;align-items:center
       "name": "¿Las sesiones se pueden hacer online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, ofrezco sesiones tanto presenciales en Palermo como online. Ambas tienen la misma calidad y profundidad de trabajo."
+        "text": "Las sesiones para el Alma son presenciales, en mi consultorio de Palermo Soho. Ambas modalidades tienen la misma calidad y profundidad de trabajo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué días atendés?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las sesiones para el Alma se realizan los viernes, en Palermo Soho."
       }
     },
     {
@@ -562,7 +587,7 @@ nav{padding:24px 0;display:flex;justify-content:space-between;align-items:center
         <div class="m-desc">Sanaci&oacute;n y limpieza energ&eacute;tica en camilla, con buena m&uacute;sica, ricos aromas, aceites esenciales, piedras que colaboran y trabajan energ&eacute;ticamente y la vibraci&oacute;n del cuenco.</div>
         <div class="m-who">Sesi&oacute;n presencial en mi consultorio de Palermo Soho.</div>
         <div class="m-sesiones"><div class="m-sq" data-vsync="sesiones">1 sesi&oacute;n</div><div class="m-sq time" data-vsync="duracion-cu">90 min</div></div>
-        <div class="m-dias"><span class="m-dia">Presencial &middot; Palermo Soho</span></div>
+        <div class="m-dias"><span class="m-dia">Viernes &middot; Presencial &middot; Palermo Soho</span></div>
         <div class="m-nota">Tolerancia de 15 minutos. Reprogramaciones con 24 hs de anticipaci&oacute;n.</div>
         <div class="m-precio-box"><div class="m-precio-label">Inversi&oacute;n</div><div class="m-precio-val" id="m-precio-p1">$ 90.000</div></div>
         <button class="m-btn-next" onclick="irP(2)">Elegir fecha y horario &#8594;</button>
@@ -773,7 +798,7 @@ rdy(async()=>{
 async function cargarServicioAlma(intento){
   intento=intento||0;
   const btn=document.getElementById('reservar-btn');
-  const{data,error}=await sb.from('servicios').select('id,precio,duracion_min,descanso_min,modalidad').ilike('nombre','%alma%').maybeSingle();
+  const{data,error}=await sb.from('servicios').select('id,precio,duracion_min,descanso_min,modalidad,dias_presencial,presencial_inicio,presencial_cada_dias,vigencia_hasta').ilike('nombre','%alma%').maybeSingle();
 
   if(error||!data){
     if(intento<2){setTimeout(()=>cargarServicioAlma(intento+1),1500);return;}
@@ -890,6 +915,19 @@ function irP(n){
 }
 
 const DIA_KEY=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+// Sesiones para el Alma: presencial, viernes cada 14 días desde el 11/12, hasta el 31/3.
+// Lee las reglas del servicio cargadas en la base (columnas dias_presencial, presencial_inicio, etc.).
+function diaPermitidoPorServicio(ds){
+  const s=MS&&MS.svc;
+  if(!s||!s.dias_presencial||!s.dias_presencial.length)return true;
+  if(s.vigencia_hasta&&ds>s.vigencia_hasta)return true;
+  const dia=DIA_KEY[new Date(ds+'T00:00:00').getDay()];
+  if(!s.dias_presencial.includes(dia))return false;
+  if(!s.presencial_inicio)return true;
+  const dif=Math.round((new Date(ds+'T00:00:00')-new Date(s.presencial_inicio+'T00:00:00'))/86400000);
+  if(dif<0)return false;
+  return dif%(s.presencial_cada_dias||14)===0;
+}
 let disponibilidadSemana=null;
 let reglasReserva={min_horas:24,max_dias:60};
 let blockedDays=new Set();

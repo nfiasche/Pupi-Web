@@ -186,7 +186,9 @@ async function renderCal(intentos){
     const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d2).padStart(2,'0')}`;
     const diaKey=DIA_KEY[dw];
     const diaCerrado=!disponibilidadSemana||!Array.isArray(disponibilidadSemana[diaKey])||!disponibilidadSemana[diaKey].length;
-    const fueraDeRango=o<minFecha||o>maxFecha;
+    // Regla de días por servicio (opcional): la define cada página que la necesite.
+    const noPermitido=(typeof diaPermitidoPorServicio==='function')&&!diaPermitidoPorServicio(ds);
+    const fueraDeRango=o<minFecha||o>maxFecha||noPermitido;
     const libres=(!diaCerrado&&!fueraDeRango&&!blockedDays.has(ds))?horariosLibresDia(ds):0;
     const sinHorarioLibre=!diaCerrado&&!fueraDeRango&&!blockedDays.has(ds)&&libres===0;
     if(fueraDeRango||diaCerrado||blockedDays.has(ds)||sinHorarioLibre){

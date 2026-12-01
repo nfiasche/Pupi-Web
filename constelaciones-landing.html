@@ -361,10 +361,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </noscript>
 
-<div class="nav-bar" id="navBar"><div class="w"><nav>
+<div class="nav-bar" id="navBar" data-nav-inline><div class="w"><nav>
   <a href="index.html" class="nlogo">PUPI LARROUDE</a>
   <div class="nlinks" id="navLinks">
-    <a href="index.html#servicios">Servicios</a>
+    <div class="ndrop">
+      <button class="ndrop-btn" type="button" aria-expanded="false" aria-controls="ndropMenu">Servicios</button>
+      <div class="ndrop-menu" id="ndropMenu">
+        <a href="index.html#servicios">Todos los servicios</a>
+        <a href="alma-landing.html">Sesiones para el Alma</a>
+        <a href="constelaciones-landing.html">Constelaciones familiares</a>
+        <a href="vertice-landing.html">Sesiones Vértice</a>
+        <a href="umbral-landing.html">Umbral</a>
+        <a href="sesiones-individuales.html">Sesión individual</a>
+      </div>
+    </div>
     <a href="index.html#experiencias">Experiencias</a>
     <a href="index.html#reservar">Reservar</a>
   </div>
@@ -1270,5 +1280,6 @@ document.addEventListener('keydown',(e)=>{
   if(overlay.classList.contains('open')){cerrarModal();}
 });
 </script>
+<script src="assets/nav.js" defer></script>
 </body>
 </html>

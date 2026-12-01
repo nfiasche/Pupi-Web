@@ -7,7 +7,9 @@
 // el más compatible con despliegues manuales (zip / drag-and-drop) sin build.
 
 const SB_URL = "https://yjzurrjofrxrrejvlmmo.supabase.co";
-const SB_KEY = "sb_publishable__cJMItvCjv2OO_VvVoOgWg_ZOmGPfIj";
+// Clave de servicio de Supabase (variable de entorno en Netlify, la misma que usan
+// las funciones de Google). Nunca va en el código ni llega al navegador.
+const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const SEÑA_PORCENTAJE = 0.5; // 50% — fácil de cambiar si Pupi decide otro número
 
 exports.handler = async (event) => {

@@ -115,6 +115,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .tl-tramo-linea::before{animation:none!important;opacity:0}
   }
 }
+/* Celular: encuentros en fila sin solaparse. "15 días" va arriba de la línea, las etiquetas pueden partirse en dos líneas */
+@media(max-width:700px){
+  .tl-timeline-wrap{max-width:92vw}
+  .tl-timeline{padding-top:24px}
+  .tl-punto{width:92px}
+  .tl-punto-label{white-space:normal;text-align:center;line-height:1.35;letter-spacing:.03em;max-width:92px}
+  .tl-tramo{min-width:28px;padding:5px 0 0;position:relative}
+  .tl-tramo-label{position:absolute;top:-20px;left:50%;transform:translateX(-50%)}
+}
+@media(max-width:400px){
+  .tl-punto{width:80px}
+  .tl-punto-label{max-width:80px}
+}
 @media(max-width:480px){
   .tl-punto-label{font-size:11px}
   .tl-tramo{min-width:16px;padding:5px 2px 0}
@@ -196,10 +209,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .filtro-lista li::before{content:'✓';color:var(--gold);flex-shrink:0;font-weight:700}
 .filtro-excl{font-size:12px;color:var(--crf);font-style:italic;font-family:'Noto Serif Display',serif;border-left:2px solid var(--bds);padding-left:12px;line-height:1.6}
 @media(max-width:760px){
-  .hero-inner{padding:90px 24px 56px}
+  .hero-inner{padding:104px 24px 72px}
   .hero-titulo{font-size:clamp(40px,13vw,110px);letter-spacing:.015em}
   .hero-nums{grid-template-columns:1fr}
-  .hero-nums-wrap{margin-top:40px;padding:0 24px}
+  .hero-nums-wrap{margin-top:56px;padding:0 24px}
   .dx-grid,.pupi-grid{grid-template-columns:minmax(0,1fr)!important}
   .momentos-grid{grid-template-columns:1fr}
   .pupi-img-wrap{position:static;max-width:220px}

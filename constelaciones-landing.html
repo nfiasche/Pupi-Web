@@ -129,6 +129,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .tl-tramo-linea::before{animation:none!important;opacity:0}
   }
 }
+/* Celular: encuentros en fila sin solaparse. "15 días" va arriba de la línea, las etiquetas de cada encuentro pueden partirse en dos líneas */
+@media(max-width:700px){
+  .tl-timeline-wrap{max-width:92vw}
+  .tl-timeline{padding-top:24px}
+  .tl-punto{width:92px}
+  .tl-punto-label{white-space:normal;text-align:center;line-height:1.35;letter-spacing:.03em;max-width:92px}
+  .tl-tramo{min-width:28px;padding:5px 0 0;position:relative}
+  .tl-tramo-label{position:absolute;top:-20px;left:50%;transform:translateX(-50%)}
+}
+@media(max-width:400px){
+  .tl-punto{width:80px}
+  .tl-punto-label{max-width:80px}
+}
 @media(max-width:400px){
   .tl-punto-label{font-size:11px}
   .tl-tramo{min-width:22px;padding:5px 3px 0}
@@ -248,9 +261,9 @@ input:focus{outline:none;border-color:var(--stone)}
 .info-box-btns button:first-child{flex:1;background:none;border:1px solid var(--stone);color:var(--stone);padding:11px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .18s,color .18s}
 .info-box-btns button:first-child:hover{background:var(--stone);color:var(--bg)}
 @media(max-width:760px){
-  .hero-inner{padding:90px 24px 56px}
+  .hero-inner{padding:104px 24px 72px}
   .hero-titulo{font-size:clamp(40px,13vw,110px);letter-spacing:.015em}
-  .hero-nums-wrap{margin-top:40px;padding:0 24px}
+  .hero-nums-wrap{margin-top:56px;padding:0 24px}
   .dx-grid,.pupi-grid{grid-template-columns:minmax(0,1fr)!important}
   .pupi-img-wrap{position:static;max-width:220px}
   .frow{grid-template-columns:1fr}
@@ -822,9 +835,11 @@ document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
     const top=Math.min(tr.top,(ey?ey.getBoundingClientRect().top:tr.top))-hr.top;
     const bottom=(btn?btn.getBoundingClientRect().bottom:dr.bottom)-hr.top;
     const cy=(top+bottom)/2;
+    // en celular el círculo se corre medio paso y se aleja más en vertical: ningún muñeco queda a la altura del título
+    const mob=W<=760;
     const rx=Math.min(tr.width/2+70, W/2-24);
-    const ry=Math.min((bottom-top)/2+70, H*0.4);
-    geo={cx:W/2, cy, rx, ry, k:Math.min(1.1,Math.max(0.75,W/800))};
+    const ry=Math.min((bottom-top)/2+(mob?110:70), H*(mob?0.46:0.4));
+    geo={cx:W/2, cy, rx, ry, rot:mob?Math.PI/8:0, k:Math.min(1.1,Math.max(0.75,W/800))};
   }
 
   function dibujarMuneco(x,y,H_,rgb,a){
@@ -850,7 +865,7 @@ document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
     ctx.fillStyle=campo; ctx.fillRect(0,0,W,H);
     // posiciones: círculo alrededor del título, con deriva muy lenta
     const P=CONF.map((c,i)=>{
-      const a=-Math.PI/2+i*Math.PI/4;
+      const a=-Math.PI/2+geo.rot+i*Math.PI/4;
       const d=reducir?0:Math.sin(t*0.0003+c.ph)*1.5;
       // la mitad de abajo se estira un poco: así los muñecos inferiores quedan debajo del botón
       return {x:cx+Math.cos(a)*rx+d, y:cy+Math.sin(a)*(Math.sin(a)>0?ry+40:ry)+d*0.6, adulto:c.adulto, ph:c.ph};
